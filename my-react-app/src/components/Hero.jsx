@@ -12,6 +12,9 @@ export function Hero() {
             and troubleshooting issues across the stack to automating routine tasks and
             improving monitoring and recovery.
           </p>
+          <p className="hero-internship">
+            <a href="#experience">System Engineer Intern at Schertech</a>
+          </p>
           <p className="hero-availability">
             Open to junior Systems Engineering and DevOps roles.
           </p>
