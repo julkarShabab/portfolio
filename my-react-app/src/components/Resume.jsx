@@ -3,50 +3,19 @@ import { Download, FileText } from "lucide-react";
 export function Resume() {
   const cvUrl = "/Julkar_niene.pdf";
 
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = cvUrl;
-    link.download = "Julkar_niene.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const handleView = () => {
-    window.open(cvUrl, "_blank");
-  };
-
   return (
-
-
-    <section id="resume" className="resume-section">
-
+    <section id="resume" className="resume-section" tabIndex={-1}>
       <div className="resume-box">
-
-        <div className="resume-left">
-          <FileText size={32} />
-          <div>
-            <h3>Resume</h3>
-            <p>View or download my full resume.</p>
-          </div>
-        </div>
-
+        <h2>Résumé</h2>
         <div className="resume-buttons">
-
-          <button onClick={handleView}>
-            <FileText size={18} />
-            View Resume
-          </button>
-
-          <button onClick={handleDownload} className="secondary">
-            <Download size={18} />
-            Download PDF
-          </button>
-
+          <a href={cvUrl} target="_blank" rel="noopener" className="hero-button">
+            <FileText size={18} aria-hidden="true" /> View Résumé
+          </a>
+          <a href={cvUrl} download className="hero-button secondary">
+            <Download size={18} aria-hidden="true" /> Download PDF
+          </a>
         </div>
-
       </div>
-
     </section>
   );
 }

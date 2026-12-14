@@ -3,7 +3,7 @@ import { Server, Activity, Code2 } from "lucide-react";
 
 export function About() {
   return (
-    <section id="about" className="about-section">
+    <section id="about" className="about-section" tabIndex={-1}>
       <div className="about-container">
         <h2 className="about-title">About Me</h2>
 

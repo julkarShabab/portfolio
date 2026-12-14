@@ -1,39 +1,43 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, FileText, Github, Linkedin } from "lucide-react";
 
 export function Hero() {
-  const scrollToProjects = () => {
-    document
-      .getElementById("projects")
-      ?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section className="hero-section">
-  <div className="hero-container">
+    <section id="home" className="hero-section" tabIndex={-1}>
+      <div className="hero-container">
+        <div className="hero-left">
+          <h1><span className="hero-name">Julkar Niene Shabab</span></h1>
+          <p className="hero-role">System Engineer · Linux &amp; Infrastructure</p>
+          <p className="hero-description">
+            I deploy and troubleshoot web applications on Ubuntu, automate MariaDB
+            backups, and build Bash tools for server monitoring.
+          </p>
+          <p className="hero-availability">
+            Open to junior System Engineer and Linux Support roles in Dhaka.
+          </p>
 
-    <div className="hero-left">
-      <h1>
-        Hi, I'm <span className="hero-name">Julkar Niene</span>
-      </h1>
+          <div className="hero-actions">
+            <a href="#projects" className="hero-button">
+              View Infrastructure Projects <ArrowDown size={16} aria-hidden="true" />
+            </a>
+            <a href="/Julkar_niene.pdf" target="_blank" rel="noopener" className="hero-button secondary">
+              <FileText size={17} aria-hidden="true" /> View Résumé
+            </a>
+          </div>
 
-      <h2 className="hero-role">System Engineer | Linux & Infrastructure</h2>
+          <div className="hero-socials">
+            <a href="https://github.com/julkarShabab" target="_blank" rel="noopener">
+              <Github size={16} aria-hidden="true" /> GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/julkar-niene/" target="_blank" rel="noopener">
+              <Linkedin size={16} aria-hidden="true" /> LinkedIn
+            </a>
+          </div>
+        </div>
 
-      <p className="hero-description">
-       {/* <b>Recent CSE Graduate | Full-Stack Developer </b> <br /> */}
-CSE graduate and System Engineer Intern experienced in Linux server administration, Nginx web hosting, PHP-FPM, MariaDB backup automation, and Bash scripting. I build, deploy, troubleshoot, and maintain applications and infrastructure.
-      </p>
-
-      <button onClick={scrollToProjects} className="hero-button">
-          My Projects
-          <ArrowDown size={20} />
-        </button>
-    </div>
-
-    <div className="hero-right">
-      <img src="/PP.png" alt="Shabab" className="hero-photo"/>
-    </div>
-
-  </div>
-</section>
+        <div className="hero-right">
+          <img src="/PP.png" alt="Julkar Niene Shabab" className="hero-photo" />
+        </div>
+      </div>
+    </section>
   );
 }

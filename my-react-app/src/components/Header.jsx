@@ -1,76 +1,67 @@
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
+
+const navItems = [
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "About", href: "#about" },
+  { label: "Résumé", href: "#resume" },
+  { label: "Contact", href: "#contact" },
+];
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef(null);
 
-  const navItems = [
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Resume", href: "#resume" },
-    { label: "Contact", href: "#contact" },
-  ];
-
-  const handleNavClick = (href) => {
-    setIsMenuOpen(false);
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: "smooth" });
+  const closeOnEscape = (event) => {
+    if (event.key === "Escape" && isMenuOpen) {
+      setIsMenuOpen(false);
+      menuButton.current?.focus();
+    }
   };
 
   return (
-    <header className="header">
-      <nav className="nav-container">
+    <header className="header" onKeyDown={closeOnEscape}>
+      <nav className="nav-container" aria-label="Main navigation">
         <div className="nav-inner">
-
-          <a href="#" className="logo">
-            <img src="/DP.png" alt="JNS Logo" className="logo-img"/>
-            
+          <a href="#home" className="logo" onClick={() => setIsMenuOpen(false)}>
+            <img src="/DP.png" alt="Julkar Niene Shabab home" className="logo-img" />
           </a>
-
-          {/* Desktop navigation */}
           <div className="nav-links">
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => handleNavClick(item.href)}
-                className="nav-button"
-              >
-                {item.label}
-              </button>
+            {navItems.map(({ label, href }) => (
+              <a key={href} href={href} className="nav-button">{label}</a>
             ))}
           </div>
-
-          {/* Theme toggle */}
           <ThemeToggle />
-
-          {/* Mobile menu button */}
           <button
+            type="button"
+            ref={menuButton}
             className="menu-button"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
-
         </div>
-
-        {/* Mobile menu */}
-        {isMenuOpen && (
-          <div className="mobile-menu">
-
-            {navItems.map((item) => (
-              <button
-                key={item.label}
-                onClick={() => handleNavClick(item.href)}
-                className="mobile-nav-link"
-              >
-                {item.label}
-              </button>
-            ))}
-
-          </div>
-        )}
+        <div id="mobile-navigation" className="mobile-menu" hidden={!isMenuOpen}>
+          {navItems.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              className="mobile-nav-link"
+              onClick={() => {
+                document.getElementById(href.slice(1))?.focus({ preventScroll: true });
+                setIsMenuOpen(false);
+              }}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
       </nav>
     </header>
   );
