@@ -3,7 +3,7 @@ import {
   SiJavascript,
   SiReact,
   SiMysql,
-  SiMongodb,
+  SiDocker,
   SiGit,
   SiPostman,
   SiJira,
@@ -43,7 +43,7 @@ export function Skills() {
         { name: "Nginx", icon: <SiNginx />, color: "#009639" },
         { name: "PHP-FPM", icon: <SiPhp />, color: "#777BB4" },
         { name: "systemd", icon: <FaCog />, color: "#00ADEF" },
-        { name: "SSH", icon: <FaTerminal />, color: "#22C55E" },
+        { name: "Docker", icon: <SiDocker />, color: "#2496ED" },
       ],
     },
     {
@@ -71,7 +71,6 @@ export function Skills() {
         { name: "MariaDB", icon: <SiMysql />, color: "#003545" },
         { name: "MySQL", icon: <SiMysql />, color: "#4479A1" },
         { name: "PostgreSQL", icon: <SiPostgresql />, color: "#336791" },
-//        { name: "MongoDB", icon: <SiMongodb />, color: "#47A248" },
         { name: "SQL", icon: <FaDatabase />, color: "#0EA5E9" },
         { name: "Backup & Restore", icon: <FaDatabase />, color: "#16A34A" },
       ],
@@ -81,7 +80,7 @@ export function Skills() {
       skills: [
         { name: "Railway", icon: <FaServer />, color: "#8B5CF6" },
         { name: "Render", icon: <FaServer />, color: "#46E3B7" },
-        { name: "Vercel", icon: <SiNextdotjs />, color: "#FFFFFF" },
+        { name: "Vercel", icon: <SiNextdotjs />, color: "var(--text-secondary)" },
         { name: "Neon", icon: <SiPostgresql />, color: "#00E599" },
       ],
     },
@@ -90,9 +89,9 @@ export function Skills() {
       skills: [
         { name: "JavaScript", icon: <SiJavascript />, color: "#F7DF1E" },
         { name: "React.js", icon: <SiReact />, color: "#61DAFB" },
-        { name: "Next.js", icon: <SiNextdotjs />, color: "#FFFFFF" },
+        { name: "Next.js", icon: <SiNextdotjs />, color: "var(--text-secondary)" },
         { name: "Node.js", icon: <SiNodedotjs />, color: "#339933" },
-        { name: "Express.js", icon: <SiExpress />, color: "#FFFFFF" },
+        { name: "Express.js", icon: <SiExpress />, color: "var(--text-secondary)" },
         { name: "FastAPI", icon: <SiFastapi />, color: "#009688" },
         { name: "REST APIs", icon: <FaExchangeAlt />, color: "#22C55E" },
         { name: "JWT Authentication", icon: <FaKey />, color: "#F59E0B" },
@@ -103,7 +102,7 @@ export function Skills() {
       title: "Tools & Collaboration",
       skills: [
         { name: "Git", icon: <SiGit />, color: "#F05032" },
-        { name: "GitHub", icon: <FaCode />, color: "#FFFFFF" },
+        { name: "GitHub", icon: <FaCode />, color: "var(--text-secondary)" },
         { name: "Postman", icon: <SiPostman />, color: "#FF6C37" },
         { name: "Swagger / OpenAPI", icon: <FaExchangeAlt />, color: "#85EA2D" },
         { name: "Jira", icon: <SiJira />, color: "#0052CC" },
@@ -113,14 +112,14 @@ export function Skills() {
   ];
 
   return (
-    <section id="skills" className="skills-section">
+    <section id="skills" className="skills-section" tabIndex={-1}>
       <div className="skills-container">
         <h2 className="skills-title">Technical Skills</h2>
 
         {skillCategories.map((category) => (
           <div key={category.title} className="skills-row">
             <div className="skills-row-header">
-              <span className="skills-row-title">{category.title}</span>
+              <h3 className="skills-row-title">{category.title}</h3>
             </div>
 
             <div className="skills-items">
