@@ -6,6 +6,7 @@ const navItems = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Certifications", href: "#certifications" },
   { label: "About", href: "#about" },
   { label: "Résumé", href: "#resume" },
   { label: "Contact", href: "#contact" },
