@@ -19,10 +19,20 @@ export function About() {
           </p>
         </div>
 
-        <div className="about-education">
-          <h3>Education</h3>
-          <p className="about-degree">BSc in Computer Science &amp; Engineering</p>
-          <p>United International University (UIU) · 2022–2026</p>
+        <div className="about-facts">
+          <div className="about-fact">
+            <h3>Current role</h3>
+            <p className="about-fact-title">
+              <a href="#experience">System Engineer Intern</a>
+            </p>
+            <p>Schertech (SCT Bangla)</p>
+          </div>
+
+          <div className="about-fact">
+            <h3>Education</h3>
+            <p className="about-fact-title">BSc in Computer Science &amp; Engineering</p>
+            <p>United International University (UIU) · 2022–2026</p>
+          </div>
         </div>
       </div>
     </section>

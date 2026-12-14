@@ -7,11 +7,6 @@ export function Hero() {
         <div className="hero-left">
           <h1><span className="hero-name">Julkar Niene Shabab</span></h1>
           <p className="hero-role">System Engineer · Linux &amp; Infrastructure</p>
-          <p className="hero-description">
-            I work across Linux infrastructure and application operations, from deploying services
-            and troubleshooting issues across the stack to automating routine tasks and
-            improving monitoring and recovery.
-          </p>
           <p className="hero-internship">
             <a href="#experience">System Engineer Intern at Schertech</a>
           </p>
@@ -24,7 +19,7 @@ export function Hero() {
               View Projects <ArrowDown size={16} aria-hidden="true" />
             </a>
             <a href="/Julkar_niene.pdf" target="_blank" rel="noopener" className="hero-button secondary">
-              <FileText size={17} aria-hidden="true" /> View Résumé
+              <FileText size={17} aria-hidden="true" /> View Resume
             </a>
           </div>
 
