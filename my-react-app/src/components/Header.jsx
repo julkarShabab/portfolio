@@ -3,13 +3,13 @@ import { useRef, useState } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const navItems = [
-  { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#certifications" },
-  { label: "About", href: "#about" },
-  { label: "Résumé", href: "#resume" },
   { label: "Contact", href: "#contact" },
+  { label: "Resume", href: "#resume" },
 ];
 
 export function Header() {
