@@ -7,22 +7,22 @@ export function Experience() {
           <header className="experience-header">
             <div>
               <h3>System Engineer Intern</h3>
-              <p>Schertech (SCT Bangla)</p>
+              <p className="experience-employer">Schertech (SCT Bangla)</p>
             </div>
-            <p><time dateTime="2026-09">Sep 2026</time> – Present</p>
+            <p className="experience-dates"><time dateTime="2026-09">Sep 2026</time> – Present</p>
           </header>
-          <ul>
+          <ul className="experience-highlights">
             <li>
-              Set up an internal Angular and Fastify assessment platform on Ubuntu Server,
-              running the API with PM2 behind an Nginx reverse proxy.
+              Deployed an internal Angular and Fastify assessment platform on Ubuntu Server
+              with PM2 and an Nginx reverse proxy.
             </li>
             <li>
-              Deployed Angular, React, and Laravel applications in the lab and configured
-              separate PHP-FPM services so legacy and newer sites could run side by side.
+              Deployed Angular, React, and Laravel lab apps and ran multiple PHP versions
+              side by side using separate PHP-FPM services.
             </li>
             <li>
-              Practiced MariaDB recovery by restoring a dump into a separate database and
-              switching a lab application to the restored copy.
+              Restored a MariaDB dump into a separate database and switched a lab app
+              to the restored copy.
             </li>
           </ul>
         </article>

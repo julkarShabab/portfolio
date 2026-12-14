@@ -8,16 +8,17 @@ export function Hero() {
           <h1><span className="hero-name">Julkar Niene Shabab</span></h1>
           <p className="hero-role">System Engineer · Linux &amp; Infrastructure</p>
           <p className="hero-description">
-            I deploy and troubleshoot web applications on Ubuntu, automate MariaDB
-            backups, and build Bash tools for server monitoring.
+            I work across Linux infrastructure and application operations, from deploying services
+            and troubleshooting issues across the stack to automating routine tasks and
+            improving monitoring and recovery.
           </p>
           <p className="hero-availability">
-            Open to junior System Engineer and Linux Support roles in Dhaka.
+            Open to junior Systems Engineering and DevOps roles.
           </p>
 
           <div className="hero-actions">
             <a href="#projects" className="hero-button">
-              View Infrastructure Projects <ArrowDown size={16} aria-hidden="true" />
+              View Projects <ArrowDown size={16} aria-hidden="true" />
             </a>
             <a href="/Julkar_niene.pdf" target="_blank" rel="noopener" className="hero-button secondary">
               <FileText size={17} aria-hidden="true" /> View Résumé
