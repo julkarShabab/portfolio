@@ -1036,3 +1036,35 @@ button:hover {
   html { scroll-behavior: auto; }
   .mobile-menu { animation: none; }
 }
+
+.experience-role {
+  position: relative;
+  margin-left: 8px;
+  padding: 24px 0 12px 24px;
+  border-left: 2px solid rgba(59, 130, 246, 0.25);
+}
+
+.experience-role::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3b82f6;
+}
+
+.experience-role:last-child {
+  padding-bottom: 0;
+}
+
+.experience-role + .experience-role {
+  margin-top: 16px;
+}
+
+.skills-row-description {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}

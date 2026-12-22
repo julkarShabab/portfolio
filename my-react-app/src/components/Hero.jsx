@@ -8,10 +8,10 @@ export function Hero() {
           <h1><span className="hero-name">Julkar Niene Shabab</span></h1>
           <p className="hero-role">System Engineer · Linux &amp; Infrastructure</p>
           <p className="hero-internship">
-            <a href="#experience">System Engineer Intern at Schertech</a>
+            <a href="#experience">Junior System Engineer at Schertech</a>
           </p>
           <p className="hero-availability">
-            Open to junior Systems Engineering and DevOps roles.
+            Open to Systems Engineering and DevOps roles.
           </p>
 
           <div className="hero-actions">

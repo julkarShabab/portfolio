@@ -5,17 +5,10 @@ export function About() {
         <div className="about-summary">
           <h2>About Me</h2>
           <p>
-            I’m a CSE graduate with a Data Science major and a System Engineer Intern
-            at Schertech. In my Ubuntu Server labs, I’ve hosted Angular, React, PHP, and
-            Laravel apps, configured Nginx reverse proxies, and run multiple PHP versions
-            side by side with PHP-FPM. I use Bash and systemd timers to automate MariaDB
-            backups and work with Linux users, permissions, services, and cron.
+           I'm a Junior System Engineer at Schertech (SCT Bangla) and a Computer Science and Engineering graduate from United International University, with hands-on experience in Linux administration, server configuration, application deployment, and infrastructure automation.
           </p>
           <p>
-            Building full-stack apps helps me trace failures from the browser through
-            the API to the Linux server. I’ve deployed apps on Vercel, Render, and
-            Railway, used Neon for database hosting, and documented setup and API
-            behaviour in READMEs and API specs.
+            My experience includes setting up Ubuntu server environments, deploying full-stack applications, configuring Nginx, Apache, PHP-FPM, PM2, and Soketi, managing database backups and recovery, and automating routine tasks using Bash and systemd. I also work with Docker and Docker Compose in lab environments.
           </p>
         </div>
 
@@ -23,7 +16,7 @@ export function About() {
           <div className="about-fact">
             <h3>Current role</h3>
             <p className="about-fact-title">
-              <a href="#experience">System Engineer Intern</a>
+              <a href="#experience">Junior System Engineer</a>
             </p>
             <p>Schertech (SCT Bangla)</p>
           </div>
