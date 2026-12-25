@@ -1,98 +1,57 @@
+import { BriefcaseBusiness } from "lucide-react";
+
+const positions = [
+  {
+    title: "Junior System Engineer",
+    dates: "Dec 2026 – Present",
+    type: "Full-time",
+    tasks: [
+      "Deploy Angular and Laravel applications on Ubuntu Server, from frontend builds and environment setup to database migrations, seed data and file permissions.",
+      "Configure Nginx reverse proxies, PHP-FPM services and Soketi for real-time WebSocket connections.",
+      "Trace failed deployments and database connection issues using service logs and Linux command-line tools.",
+    ],
+  },
+  {
+    title: "System Engineer Intern",
+    dates: "Sep 2026 – Nov 2026",
+    type: "Internship",
+    tasks: [
+      "Deployed an internal assessment platform with Angular, Fastify and MySQL, running the API with PM2 behind Nginx.",
+      "Hosted Angular, React, PHP and Laravel lab applications on one server. Configured separate PHP-FPM versions and path-based routing in Nginx.",
+      "Restored MariaDB dumps into a separate database and reconnected the application to verify recovery.",
+    ],
+  },
+];
+
 export function Experience() {
   return (
-    <section id="experience" className="experience-section" tabIndex={-1}>
-      <div className="portfolio-container">
-        <h2>Work Experience</h2>
-
-        <article className="experience-card">
-          <header className="experience-header">
-            <div>
-              <h3>Schertech (SCT Bangla)</h3>
-              <p className="experience-employer">
-                Dhaka, Bangladesh · On-site
-              </p>
-            </div>
-          </header>
-
-          {/* Current full-time position */}
-          <div className="experience-role">
-            <header className="experience-header">
-              <div>
-                <h3>Junior System Engineer</h3>
-                <p className="experience-employer">Full-time</p>
-              </div>
-
-              <p className="experience-dates">
-                <time dateTime="2026-12">Dec 2026</time> – Present
-              </p>
-            </header>
-
-            <ul className="experience-highlights">
-              <li>
-                Configure Ubuntu server environments and perform end-to-end
-                deployment of full-stack web applications.
-              </li>
-
-              <li>
-                Deploy Angular and Laravel applications, including frontend
-                builds, backend environment configuration, database setup,
-                migrations, seeders and Linux permissions management.
-              </li>
-
-              <li>
-                Configure Nginx reverse proxies, PHP-FPM services and
-                Soketi for real-time WebSocket communication.
-              </li>
-
-              <li>
-                Troubleshoot application deployment failures, service
-                errors, database connectivity and server configuration
-                issues using Linux command-line tools and service logs.
-              </li>
-            </ul>
+    <section id="experience" className="section wrap" tabIndex={-1}>
+      <h2>Experience</h2>
+      <div className="work-layout">
+        <div className="employer">
+          <div className="job-mark">
+            <BriefcaseBusiness size={25} />
           </div>
-
-          {/* Previous internship */}
-          <div className="experience-role">
-            <header className="experience-header">
-              <div>
-                <h3>System Engineer Intern</h3>
-                <p className="experience-employer">Internship</p>
-              </div>
-
-              <p className="experience-dates">
-                <time dateTime="2026-09">Sep 2026</time> –{" "}
-                <time dateTime="2026-11">Nov 2026</time>
-              </p>
-            </header>
-
-            <ul className="experience-highlights">
-              <li>
-                Deployed an internal assessment platform built with
-                Fastify, Angular, and MySQL on Ubuntu Server, running
-                the backend API with PM2 behind Nginx.
-              </li>
-
-              <li>
-                Deployed Angular, React, PHP, and Laravel lab applications
-                using Nginx and PHP-FPM, resolving dependency, build,
-                and file permission issues.
-              </li>
-
-              <li>
-                Configured multiple PHP-FPM versions on a single server
-                and implemented Nginx path-based reverse proxying with
-                appropriate forwarded headers.
-              </li>
-
-              <li>
-                Tested MariaDB backup and recovery using{" "}
-                <code>mariadb-dump</code>, restoring backups into a
-                separate database and validating application connectivity.
-              </li>
-            </ul>
+          <div>
+            <h3>Schertech (SCT Bangla)</h3>
+            <p>Dhaka, Bangladesh · On-site</p>
           </div>
-        </article>
+        </div>
+        <div className="timeline">
+          {positions.map((role) => (
+            <article key={role.title} className="position">
+              <h3>{role.title}</h3>
+              <p className="dates">
+                {role.dates} · {role.type}
+              </p>
+              <ul className="bullet-list">
+                {role.tasks.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

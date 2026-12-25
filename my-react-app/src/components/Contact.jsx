@@ -1,41 +1,62 @@
-import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
-
-const email = "julkarshabab@gmail.com";
+import { Check, Copy, Mail } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { email, Socials } from "./Links";
+import { Resume } from "./Resume";
+import { Brand } from "./Header";
 
 export function Contact() {
-  const [copyStatus, setCopyStatus] = useState("");
+  const [status, setStatus] = useState("");
+  const textRef = useRef(null);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
-  const copyEmail = async () => {
+  async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
-      setCopyStatus("Email address copied.");
+      setStatus("Copied");
     } catch {
-      setCopyStatus("Select the email address to copy it manually.");
+      const selection = window.getSelection();
+      selection?.selectAllChildren(textRef.current);
+      setStatus("Email selected. Use your device’s copy command.");
     }
-  };
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus(""), 4000);
+  }
 
   return (
-    <section id="contact" className="contact-section" tabIndex={-1}>
-      <h2>Get in touch</h2>
-      <a href={`mailto:${email}`} className="hero-button">Email me</a>
-
-      <div className="contact-email">
-        <span>{email}</span>
-        <button type="button" className="contact-copy" aria-label="Copy email address" onClick={copyEmail}>
-          Copy
-        </button>
+    <footer id="contact" tabIndex={-1}>
+      <div className="wrap">
+        <div className="closing">
+          <div>
+            <h2>Get in touch</h2>
+            <p>I’m open to systems engineering and DevOps roles.</p>
+            <div className="email">
+              <a href={"mailto:" + email}>
+                <Mail aria-hidden="true" size={21} />
+                <span ref={textRef}>{email}</span>
+              </a>
+              <button
+                className="icon-button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                title="Copy email"
+              >
+                {status === "Copied" ? <Check /> : <Copy />}
+              </button>
+            </div>
+            <div className="feedback" role="status">
+              {status}
+            </div>
+            <Socials labeled />
+          </div>
+          <Resume />
+        </div>
+        <div className="footer-line">
+          <Brand />
+          <small>© {new Date().getFullYear()} Julkar Niene Shabab</small>
+          <Socials withEmail />
+        </div>
       </div>
-      <p className="contact-copy-status" role="status">{copyStatus}</p>
-
-      <div className="contact-socials">
-        <a href="https://github.com/julkarShabab" target="_blank" rel="noopener">
-          GitHub <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-        <a href="https://www.linkedin.com/in/julkar-niene/" target="_blank" rel="noopener">
-          LinkedIn <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-      </div>
-    </section>
+    </footer>
   );
 }

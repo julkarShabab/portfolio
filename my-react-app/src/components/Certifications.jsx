@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 
 const certifications = [
   {
@@ -25,7 +25,7 @@ const certifications = [
 
 export function Certifications() {
   return (
-    <section id="certifications" className="certifications-section" tabIndex={-1}>
+    <section id="certifications" className="section wrap" tabIndex={-1}>
       <div className="portfolio-container">
         <h2>Certifications</h2>
         <ul className="certifications-grid">
@@ -49,7 +49,7 @@ export function Certifications() {
                   rel="noopener"
                   aria-label={`Verify badge for ${title} on Credly`}
                 >
-                  Verify badge <ExternalLink size={14} aria-hidden="true" />
+                  <BadgeCheck size={17} aria-hidden="true" /> Verify badge
                 </a>
               </div>
             </li>

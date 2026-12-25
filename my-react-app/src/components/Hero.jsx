@@ -1,40 +1,109 @@
-import { ArrowDown, FileText, Github, Linkedin } from "lucide-react";
+import { FileText, FolderOpen, MapPin } from "lucide-react";
+import { SiLinux, SiDocker, SiGnubash, SiNginx, SiPython, SiMariadb, SiGit } from "react-icons/si";
+import { cvUrl, Socials } from "./Links";
+import { useTheme } from "./useTheme";
 
-export function Hero() {
+const stack = [
+  ["Linux", SiLinux, "linux"],
+  ["Docker", SiDocker, "containers"],
+  ["Nginx", SiNginx, "web"],
+  ["MariaDB", SiMariadb, "database"],
+  ["Bash", SiGnubash, "automation"],
+  ["Python", SiPython, "automation"],
+  ["Git", SiGit, "tools"],
+];
+
+function Scene({ openTerminal }) {
+  const { theme } = useTheme();
   return (
-    <section id="home" className="hero-section" tabIndex={-1}>
-      <div className="hero-container">
-        <div className="hero-left">
-          <h1><span className="hero-name">Julkar Niene Shabab</span></h1>
-          <p className="hero-role">System Engineer · Linux &amp; Infrastructure</p>
-          <p className="hero-internship">
-            <a href="#experience">Junior System Engineer at Schertech</a>
-          </p>
-          <p className="hero-availability">
-            Open to Systems Engineering and DevOps roles.
-          </p>
+    <div className="scene">
+      <div className="illustration">
+        <img
+          src={theme === "dark" ? "/scene/night.webp" : "/scene/day.webp"}
+          alt=""
+          fetchPriority="high"
+          width="1942"
+          height="809"
+        />
+        {theme === "dark" && (
+          <div className="sky" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+        )}
+        <span className="steam" aria-hidden="true" />
+        <button
+          className="screen"
+          onClick={openTerminal}
+          aria-label="Launch interactive portfolio terminal"
+        >
+          <span>Open terminal</span>
+        </button>
+      </div>
+    </div>
+  );
+}
 
+export function Hero({ openTerminal, onSkill }) {
+  return (
+    <section id="home" tabIndex={-1} aria-labelledby="intro">
+      <div className="hero">
+        <div className="wrap intro">
+          <a className="available" href="#contact">
+            <span /> Open to work
+          </a>
+          <h1 id="intro">
+            Julkar Niene{" "}
+            <span>
+              Shabab
+              <span aria-hidden="true" className="caret" />
+            </span>
+          </h1>
+          <p className="role">
+            Junior System Engineer{" "}
+            <span>
+              at <a href="#experience">Schertech</a>
+            </span>
+          </p>
+          <p className="specialties">
+            Linux <b>·</b> Infrastructure <b>·</b> Automation
+          </p>
           <div className="hero-actions">
-            <a href="#projects" className="hero-button">
-              View Projects <ArrowDown size={16} aria-hidden="true" />
+            <a className="btn primary" href="#projects">
+              <FolderOpen /> View Projects
             </a>
-            <a href="/Julkar_niene.pdf" target="_blank" rel="noopener" className="hero-button secondary">
-              <FileText size={17} aria-hidden="true" /> View Resume
+            <a className="btn secondary" href={cvUrl} target="_blank" rel="noopener">
+              <FileText /> View Resume
             </a>
           </div>
-
-          <div className="hero-socials">
-            <a href="https://github.com/julkarShabab" target="_blank" rel="noopener">
-              <Github size={16} aria-hidden="true" /> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/julkar-niene/" target="_blank" rel="noopener">
-              <Linkedin size={16} aria-hidden="true" /> LinkedIn
-            </a>
+          <div className="social-row">
+            <Socials withEmail />
+            <span className="location">
+              <MapPin size={17} /> Dhaka, Bangladesh
+            </span>
           </div>
         </div>
-
-        <div className="hero-right">
-          <img src="/PP.png" alt="Julkar Niene Shabab" className="hero-photo" />
+        <Scene openTerminal={openTerminal} />
+      </div>
+      <div className="tech-band">
+        <div className="wrap tech-strip">
+          {stack.map(([name, Icon, id]) => (
+            <a
+              key={name}
+              href={"#skill-" + id}
+              onClick={() => onSkill(id)}
+              title={"Explore " + name + " skills"}
+            >
+              <Icon aria-hidden="true" />
+              {name}
+            </a>
+          ))}
         </div>
       </div>
     </section>

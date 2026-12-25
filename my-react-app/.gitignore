@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local configuration and host metadata
+.env
+.env.*
+!.env.example
+.vercel
+.netlify

@@ -1,27 +1,35 @@
 import { useEffect, useState } from "react";
 import { ThemeContext } from "./useTheme";
 
+const preference = window.matchMedia("(prefers-color-scheme: light)");
+
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
-    return localStorage.getItem("theme") || "system";
+  const [mode, setMode] = useState(() => {
+    try {
+      const previous = localStorage.getItem("theme");
+      if (["light", "dark", "system"].includes(previous)) return previous;
+    } catch {
+      /* Site storage may be disabled. */
+    }
+    return "dark";
   });
+  const [lightSystem, setLightSystem] = useState(preference.matches);
+  const theme = mode === "system" ? (lightSystem ? "light" : "dark") : mode;
 
   useEffect(() => {
-    const root = document.documentElement;
-    
-    if (theme === "system") {
-      const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      root.setAttribute("data-theme", systemDark ? "dark" : "light");
-    } else {
-      root.setAttribute("data-theme", theme);
+    const update = (e) => setLightSystem(e.matches);
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", mode);
+    } catch {
+      /* Keep the in-memory setting. */
     }
+  }, [mode, theme]);
 
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
-      {children}
-    </ThemeContext.Provider>
-  );
+  return <ThemeContext.Provider value={{ mode, setMode, theme }}>{children}</ThemeContext.Provider>;
 }

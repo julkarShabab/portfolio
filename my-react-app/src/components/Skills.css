@@ -1,0 +1,149 @@
+/* ========================================
+   SKILL GROUPS
+======================================== */
+
+#skills .skill-groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+}
+
+/* ========================================
+   SKILL CATEGORY ROW
+======================================== */
+
+#skills .skill-groups > .skill {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ========================================
+   CATEGORY HEADINGS
+======================================== */
+
+#skills .skill .skill-heading {
+  display: flex;
+  align-items: center;
+  gap: 1.12rem;
+  padding: 0;
+  margin: 0;
+  color: var(--text);
+  cursor: default;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.11rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+#skills .skill-heading > svg {
+  width: 1.36rem;
+  height: 1.36rem;
+  flex-shrink: 0;
+  stroke-width: 1.75;
+  color: var(--tint);
+}
+
+#skills .skill-heading > span {
+  min-width: 0;
+}
+
+/* ========================================
+   SKILL INFORMATION
+======================================== */
+
+#skills .skill .skill-info {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========================================
+   HORIZONTAL SKILL BADGES
+======================================== */
+
+#skills .skill-info .tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#skills .skill .skill-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  gap: 0.45rem;
+
+  font: 500 0.875rem/1.4 "DM Sans", sans-serif;
+
+  padding: 0.32rem 0.65rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--body);
+
+  cursor: default;
+}
+
+#skills .skill-tag svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1050px) {
+  #skills .skill-groups > .skill {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+  #skills .skill-groups > .skill {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 1.15rem 0;
+  }
+
+  #skills .skill .skill-heading {
+    gap: 0.85rem;
+    font-size: 1.05rem;
+  }
+
+  #skills .skill .skill-tag {
+    gap: 0.4rem;
+  }
+
+  #skills .skill-tag svg {
+    width: 15px;
+    height: 15px;
+  }
+}

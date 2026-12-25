@@ -1,8 +1,8 @@
 export function Leadership() {
   return (
-    <section id="leadership" className="leadership-section" tabIndex={-1}>
+    <section id="leadership" className="section wrap" tabIndex={-1}>
       <div className="portfolio-container">
-        <h2>Leadership &amp; Achievements</h2>
+        <h2>Leadership &amp; achievements</h2>
 
         <ul className="leadership-card" role="list">
           <li>
@@ -13,8 +13,8 @@ export function Leadership() {
               </p>
             </div>
             <p>
-              Led recruitment for a 100+ member university tech club, from defining roles
-              and screening candidates to interviewing and onboarding new members.
+              Led recruitment for a 100+ member university tech club, from defining roles and screening
+              candidates to interviewing and onboarding new members.
             </p>
           </li>
           <li>
@@ -25,8 +25,8 @@ export function Leadership() {
               </p>
             </div>
             <p>
-              Evaluated programming assignments and exams, gave written feedback,
-              and worked with faculty to keep grading consistent.
+              Evaluated programming assignments and exams, gave written feedback, and worked with faculty
+              to keep grading consistent.
             </p>
           </li>
           <li>

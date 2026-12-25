@@ -1,20 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon"  href="/DP.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans.woff2" crossorigin />
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (
+          t === "light" ||
+          (t === "system" && window.matchMedia("(prefers-color-scheme: light)").matches)
+        )
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="/DP.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Julkar Niene Shabab’s portfolio covering Linux infrastructure, deployment, Bash automation, monitoring, and recovery." />
-    <link rel="canonical" href="https://julkar-portfolio.vercel.app/" />
+    <meta
+      name="description"
+      content="Julkar Niene Shabab’s portfolio covering Linux infrastructure, deployment, Bash automation, monitoring, and recovery."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://julkar-portfolio.vercel.app/" />
     <meta property="og:title" content="Julkar Niene Shabab | Systems Engineering" />
-    <meta property="og:description" content="Linux infrastructure, deployment, Bash automation, monitoring, and recovery projects." />
-    <meta property="og:image" content="https://julkar-portfolio.vercel.app/social-preview.jpg" />
+    <meta
+      property="og:description"
+      content="Linux infrastructure, deployment, Bash automation, monitoring, and recovery projects."
+    />
+    <meta property="og:image" content="/social-preview.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="627" />
-    <meta property="og:image:alt" content="Julkar Niene Shabab · Systems Engineering · Linux &amp; Infrastructure" />
+    <meta
+      property="og:image:alt"
+      content="Julkar Niene Shabab · Systems Engineering · Linux &amp; Infrastructure"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Julkar Niene Shabab | System Engineer</title>
   </head>
